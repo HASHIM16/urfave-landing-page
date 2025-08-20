@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URFAVE – صفحة الهبوط</title>
+    <!-- Google Fonts for modern Arabic typography -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-pnQA14V49YqlV4F72K0FQjY+NR12AEPphUrhZqXNhcZyUAV2fCKE85kEcXw4CAqQ3ITPHEOR90+ryx0PdCFO5g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      /* Global styles */
+      :root {
+        /* Updated colour palette for URFAVE: fuchsia and light orange */
+        --primary-color: #E91E63;
+        --secondary-color: #FFE5B4;
+        --accent-color: #222;
+        --light-color: #fff;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: 'Tajawal', sans-serif;
+        line-height: 1.6;
+        color: var(--accent-color);
+        background-color: var(--secondary-color);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* Navigation bar */
+      header {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        background-color: var(--light-color);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        z-index: 100;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 0;
+      }
+
+      .nav-logo {
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: var(--primary-color);
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      .nav-links li a {
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .nav-links li a:hover {
+        color: var(--primary-color);
+      }
+
+      /* Hero section */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+        position: relative;
+        background: url('hero-bg.png') no-repeat center/cover;
+      }
+
+      /* Overlay to ensure text readability on decorative background */
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.65);
+        z-index: 0;
+      }
+
+      .hero * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--accent-color);
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        max-width: 600px;
+        color: var(--accent-color);
+      }
+
+      .hero .cta-button {
+        display: inline-block;
+        background-color: var(--primary-color);
+        color: var(--light-color);
+        padding: 0.75rem 2rem;
+        border-radius: 30px;
+        font-size: 1rem;
+        font-weight: 700;
+        transition: background-color 0.3s ease;
+        animation: pulse 2s infinite;
+      }
+
+      .hero .cta-button:hover {
+        background-color: #C2185B;
+      }
+
+      /* About section */
+      .about {
+        padding: 4rem 0;
+        background-color: var(--light-color);
+      }
+
+      .about h2 {
+        text-align: center;
+        margin-bottom: 2rem;
+        font-size: 2rem;
+        color: var(--accent-color);
+      }
+
+      .about-content {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        justify-content: space-between;
+      }
+
+      .about-text {
+        flex: 1 1 300px;
+      }
+
+      .about-text p {
+        margin-bottom: 1rem;
+        line-height: 1.8;
+      }
+
+      .about-icons {
+        flex: 1 1 300px;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .icon-box {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        background-color: var(--secondary-color);
+        padding: 1rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      .icon-box i {
+        font-size: 2rem;
+        color: var(--primary-color);
+      }
+
+      .icon-box h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .icon-box p {
+        margin-bottom: 0;
+        font-size: 0.9rem;
+        color: var(--accent-color);
+      }
+
+      /* Features section */
+      .features {
+        padding: 4rem 0;
+      }
+
+      .features h2 {
+        text-align: center;
+        margin-bottom: 2rem;
+        font-size: 2rem;
+        color: var(--accent-color);
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+
+      .feature-item {
+        background-color: var(--light-color);
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .feature-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .feature-item i {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+
+      .feature-item h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .feature-item p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      /* Contact section */
+      .contact {
+        padding: 4rem 0;
+        background-color: var(--light-color);
+      }
+
+      .contact h2 {
+        text-align: center;
+        margin-bottom: 2rem;
+        font-size: 2rem;
+        color: var(--accent-color);
+      }
+
+      .contact-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        justify-content: center;
+      }
+
+      .contact-form {
+        flex: 1 1 320px;
+        max-width: 500px;
+      }
+
+      .contact-form form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        padding: 0.75rem 1rem;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 1rem;
+        font-family: inherit;
+      }
+
+      .contact-form textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .contact-form button {
+        align-self: flex-start;
+        padding: 0.75rem 1.5rem;
+        background-color: transparent;
+        color: var(--primary-color);
+        border: 2px solid var(--primary-color);
+        border-radius: 30px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .contact-form button:hover {
+        background-color: var(--primary-color);
+        color: var(--light-color);
+      }
+
+      .contact-info {
+        flex: 1 1 320px;
+        max-width: 400px;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        justify-content: center;
+      }
+
+      .contact-info p {
+        font-size: 1rem;
+        line-height: 1.8;
+      }
+
+      .contact-info a {
+        color: var(--primary-color);
+        font-weight: 700;
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--light-color);
+        padding: 1rem 0;
+        text-align: center;
+        border-top: 1px solid #eaeaea;
+      }
+
+      /* Pulse animation to draw attention to primary call-to-action buttons */
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(233, 30, 99, 0.7);
+        }
+        70% {
+          transform: scale(1.05);
+          box-shadow: 0 0 0 10px rgba(233, 30, 99, 0);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(233, 30, 99, 0);
+        }
+      }
+
+      /* How it works section */
+      .how-it-works {
+        padding: 4rem 0;
+      }
+
+      .how-it-works h2 {
+        text-align: center;
+        margin-bottom: 2rem;
+        font-size: 2rem;
+        color: var(--accent-color);
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+
+      .step {
+        background-color: var(--light-color);
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .step:hover {
+        transform: translateY(-5px);
+      }
+
+      .step i {
+        font-size: 2rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+
+      .step h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .step p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      /* Animate icons on hover for steps and features */
+      .step i,
+      .feature-item i {
+        transition: transform 0.3s ease, color 0.3s ease;
+      }
+
+      .step:hover i,
+      .feature-item:hover i {
+        transform: scale(1.2);
+        color: var(--primary-color);
+      }
+
+      /* Testimonials section */
+      .testimonials {
+        padding: 4rem 0;
+        background-color: var(--secondary-color);
+      }
+
+      .testimonials h2 {
+        text-align: center;
+        margin-bottom: 2rem;
+        font-size: 2rem;
+        color: var(--accent-color);
+      }
+
+      .testimonial-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      .testimonial {
+        background-color: var(--light-color);
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      .testimonial p {
+        font-style: italic;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+      }
+
+      .testimonial h4 {
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--primary-color);
+      }
+
+      /* Subscribe section */
+      .subscribe {
+        padding: 4rem 0;
+        background-color: var(--light-color);
+      }
+
+      .subscribe h2 {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        font-size: 2rem;
+        color: var(--accent-color);
+      }
+
+      .subscribe-form {
+        display: flex;
+        justify-content: center;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .subscribe-form input {
+        flex: 1;
+        padding: 0.75rem 1rem;
+        border: 1px solid #ccc;
+        border-radius: 30px 0 0 30px;
+        font-size: 1rem;
+        font-family: inherit;
+      }
+
+      .subscribe-form button {
+        padding: 0.75rem 1.5rem;
+        background-color: var(--primary-color);
+        color: var(--light-color);
+        border: none;
+        border-radius: 0 30px 30px 0;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        animation: pulse 2s infinite;
+      }
+
+      .subscribe-form button:hover {
+        background-color: #C2185B;
+      }
+
+      /* Dark mode variables */
+      body[data-theme='dark'] {
+        --light-color: #0d0d0d;
+        --secondary-color: #1f1f1f;
+        --accent-color: #f2f2f2;
+      }
+
+      /* Theme toggle button */
+      .theme-toggle {
+        cursor: pointer;
+        font-size: 1.2rem;
+        color: var(--primary-color);
+        margin-left: 1rem;
+        transition: transform 0.3s ease;
+      }
+
+      .theme-toggle:hover {
+        transform: scale(1.2);
+      }
+
+      /* Section reveal animation */
+      .section-hidden {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      }
+
+      .section-appear {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      footer p {
+        font-size: 0.9rem;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+
+        .about-content {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body data-theme="light">
+    <!-- Navigation -->
+    <header>
+      <div class="container">
+        <nav>
+          <div class="nav-logo">URFAVE</div>
+          <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#about">عن URFAVE</a></li>
+            <li><a href="#features">المميزات</a></li>
+            <li><a href="#contact">التواصل</a></li>
+          </ul>
+          <div class="theme-toggle"><i class="fas fa-moon"></i></div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <h1>مرحبًا بكم في URFAVE</h1>
+      <p>
+        مع URFAVE، يمكنك جمع وتنظيم كل المحتوى المفضل لديك من مختلف منصات
+        التواصل الاجتماعي في مكان واحد، بسهولة وبدون عناء. اكتشف تجربة
+        استخدام سلسة وميزات غنية تساعدك على البقاء على اطلاع دائم بكل ما
+        تحب.
+      </p>
+      <a href="#contact" class="cta-button">جرّب الآن</a>
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about" class="about">
+      <div class="container">
+        <h2>عن URFAVE</h2>
+        <div class="about-content">
+          <div class="about-text">
+            <p>
+              URFAVE هو تطبيق للهواتف الذكية والويب يجمع لك المحتوى المفضل
+              من مختلف منصات التواصل الاجتماعي – تويتر، إنستغرام، تيك توك
+              وغيرها – في لوحة واحدة يسهل الوصول إليها في أي وقت.
+            </p>
+            <p>
+              تم تطوير التطبيق مع التركيز على تجربة المستخدم والأداء العالي
+              لضمان استخدام سلس بدون عناء. يمكنك حفظ المنشورات والصور
+              والفيديوهات وترتيبها وفق رغباتك، ومشاركتها مع أصدقائك بسهولة.
+            </p>
+          </div>
+          <div class="about-icons">
+            <div class="icon-box">
+              <i class="fas fa-layer-group"></i>
+              <div>
+                <h3>تجميع المحتوى</h3>
+                <p>اجمع كل منشوراتك وصورك المفضلة من مختلف المنصات في مكان واحد.</p>
+              </div>
+            </div>
+            <div class="icon-box">
+              <i class="fas fa-hand-pointer"></i>
+              <div>
+                <h3>سهولة الاستخدام</h3>
+                <p>واجهة بسيطة وبديهية تضمن تجربة سلسة لجميع المستخدمين.</p>
+              </div>
+            </div>
+            <div class="icon-box">
+              <i class="fas fa-sync-alt"></i>
+              <div>
+                <h3>مزامنة تلقائية</h3>
+                <p>تحديث المحتوى بشكل آلي لتبقى متابعًا لكل جديد دون عناء.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+      <div class="container">
+        <h2>المميزات</h2>
+        <div class="feature-grid">
+          <div class="feature-item">
+            <i class="fas fa-mobile-alt"></i>
+            <h3>متوافق مع الجوال</h3>
+            <p>استمتع بتجربة استخدام سلسة على الهواتف الذكية والأجهزة اللوحية.</p>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-sliders-h"></i>
+            <h3>تخصيص كامل</h3>
+            <p>خصّص لوحاتك وقوائمك ورتب المحتوى بحسب تفضيلاتك.</p>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-lightbulb"></i>
+            <h3>توصيات ذكية</h3>
+            <p>يستخدم التطبيق خوارزميات ذكية لاقتراح محتوى قد يهمك.</p>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-sync-alt"></i>
+            <h3>تحديثات مستمرة</h3>
+            <p>مزامنة فورية للمحتوى الجديد من كل منصاتك المفضلة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section class="how-it-works">
+      <div class="container">
+        <h2>كيف يعمل URFAVE</h2>
+        <div class="steps">
+          <div class="step">
+            <i class="fas fa-plug"></i>
+            <h3>ربط الحسابات</h3>
+            <p>قم بربط حساباتك على مختلف شبكات التواصل الاجتماعي بضغطة واحدة.</p>
+          </div>
+          <div class="step">
+            <i class="fas fa-heart"></i>
+            <h3>حفظ المفضلة</h3>
+            <p>احفظ المنشورات والصور والفيديوهات التي تعجبك في لوحات مخصصة.</p>
+          </div>
+          <div class="step">
+            <i class="fas fa-eye"></i>
+            <h3>استمتع بالمتابعة</h3>
+            <p>تصفح محتواك المفضل في أي وقت واستمتع بتوصيات مخصصة لك.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+      <div class="container">
+        <h2>آراء المستخدمين</h2>
+        <div class="testimonial-list">
+          <div class="testimonial">
+            <p>“أخيرًا وجدت تطبيقًا يجمع كل ما أحب في مكان واحد! واجهة رائعة وسهلة الاستخدام.”</p>
+            <h4>عمر، الرياض</h4>
+          </div>
+          <div class="testimonial">
+            <p>“URFAVE اختصر عليّ الوقت والجهد في متابعة المحتوى المفضل لدي، أنصح الجميع بتجربته.”</p>
+            <h4>سمية، جدة</h4>
+          </div>
+          <div class="testimonial">
+            <p>“التوصيات الذكية في التطبيق مذهلة، دائمًا ما أكتشف محتوى جديد يناسب ذوقي.”</p>
+            <h4>خالد، الدمام</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subscribe Section -->
+    <section class="subscribe">
+      <div class="container">
+        <h2>كن أول من يعرف</h2>
+        <form class="subscribe-form">
+          <input type="email" placeholder="أدخل بريدك الإلكتروني" required />
+          <button type="submit">اشترك</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2>تواصل معنا</h2>
+        <div class="contact-container">
+          <div class="contact-form">
+            <form>
+              <input type="text" placeholder="الاسم" required />
+              <input type="email" placeholder="البريد الإلكتروني" required />
+              <textarea placeholder="رسالتك" required></textarea>
+              <button type="submit">إرسال</button>
+            </form>
+          </div>
+          <div class="contact-info">
+            <p>يسعدنا تواصلك معنا لأي استفسار أو طلب.</p>
+            <p>
+              يمكنك التواصل عبر البريد الإلكتروني:
+              <a href="mailto:contact@urfave.com">contact@urfave.com</a>
+            </p>
+            <p>
+              أو عبر الهاتف:
+              <a href="tel:+966500000000">+966 500 000 000</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2025 URFAVE. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+      // Smooth scroll for navigation links
+      document.querySelectorAll('nav .nav-links a').forEach(link => {
+        link.addEventListener('click', function (e) {
+          const href = this.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        });
+      });
+
+      // Section reveal on scroll using IntersectionObserver
+      const sections = document.querySelectorAll('section');
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('section-appear');
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      sections.forEach(section => {
+        if (!section.classList.contains('hero')) {
+          section.classList.add('section-hidden');
+          observer.observe(section);
+        }
+      });
+
+      // Theme toggle functionality
+      const toggleBtn = document.querySelector('.theme-toggle');
+      const toggleIcon = toggleBtn.querySelector('i');
+      toggleBtn.addEventListener('click', () => {
+        const isDark = document.body.getAttribute('data-theme') === 'dark';
+        document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        // Toggle icon between moon and sun
+        toggleIcon.classList.toggle('fa-moon');
+        toggleIcon.classList.toggle('fa-sun');
+      });
+    </script>
+  </body>
+</html>
